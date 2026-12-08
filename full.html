@@ -357,52 +357,58 @@
 
 
     <script>
+(async function () {
+  'use strict';
 
-        // ==========================================
-        // 価格設定
-        //
-        // ★ 今後、価格変更時はここだけ変更
-        // ==========================================
+  const PRICE_TYPE = 'full';
 
-        const GAS_PRICE = {
+  try {
+    const response = await fetch('./prices.json?time=' + Date.now(), {
+      cache: 'no-store'
+    });
 
-            regular: 168,
+    if (!response.ok) {
+      throw new Error('価格データの取得に失敗しました');
+    }
 
-            highOctane: 179,
+    const data = await response.json();
 
-            diesel: 148,
+    // 日本時間の今日の日付
+    const today = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Asia/Tokyo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(new Date());
 
-            kerosene: 118
+    // 適用日が今日以前の価格から最新のものを選択
+    const applicable = (data[PRICE_TYPE] || [])
+      .filter(item => item.date <= today)
+      .sort((a, b) => b.date.localeCompare(a.date));
 
-        };
+    if (applicable.length === 0) {
+      throw new Error('適用可能な価格データがありません');
+    }
 
+    const GAS_PRICE = applicable[0];
 
-        // ==========================================
-        // 価格表示
-        // ==========================================
+    document.getElementById('regularPrice').textContent =
+      GAS_PRICE.regular;
 
-        document.getElementById(
-            "regularPrice"
-        ).textContent = GAS_PRICE.regular;
+    document.getElementById('highOctanePrice').textContent =
+      GAS_PRICE.highOctane;
 
+    document.getElementById('dieselPrice').textContent =
+      GAS_PRICE.diesel;
 
-        document.getElementById(
-            "highOctanePrice"
-        ).textContent = GAS_PRICE.highOctane;
+    document.getElementById('kerosenePrice').textContent =
+      GAS_PRICE.kerosene;
 
-
-        document.getElementById(
-            "dieselPrice"
-        ).textContent = GAS_PRICE.diesel;
-
-
-        document.getElementById(
-            "kerosenePrice"
-        ).textContent = GAS_PRICE.kerosene;
-
-
-    </script>
-
+  } catch (error) {
+    console.error(error);
+  }
+})();
+</script>
 
 </body>
 
