@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ガソリン価格プレビュー</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+
+            background: #f3f4f6;
+
+            font-family:
+                "Yu Gothic",
+                "Meiryo",
+                sans-serif;
+        }
+
+        .price-board {
+            width: 900px;
+            max-width: 100%;
+
+            margin: 0 auto;
+
+            background: #ffffff;
+            color: #222222;
+
+            border: 1px solid #dddddd;
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+
+        /* =========================
+           ヘッダー
+        ========================= */
+
+        .header {
+            background: #ffffff;
+
+            text-align: center;
+
+            padding: 30px 25px;
+
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .header-small {
+            color: #999999;
+
+            letter-spacing: 4px;
+
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .header-title {
+            color: #222222;
+
+            font-size: 38px;
+            font-weight: bold;
+
+            margin-top: 7px;
+        }
+
+
+        /* =========================
+           価格部分
+        ========================= */
+
+        .prices {
+            padding: 30px;
+
+            background: #ffffff;
+        }
+
+        .price-row {
+            display: grid;
+
+            grid-template-columns:
+                250px
+                1fr
+                90px;
+
+            align-items: center;
+
+            min-height: 130px;
+
+            padding: 15px 30px;
+            margin-bottom: 18px;
+
+            border-radius: 14px;
+
+            color: #ffffff;
+        }
+
+        .price-row:last-child {
+            margin-bottom: 0;
+        }
+
+
+        /* レギュラー */
+
+        .regular {
+            background: #d71920;
+        }
+
+
+        /* ハイオク */
+
+        .high-octane {
+            background: #e5a000;
+        }
+
+
+        /* 軽油 */
+
+        .diesel {
+            background: #098447;
+        }
+
+
+        /* 灯油 */
+
+        .kerosene {
+            background: #2374b8;
+        }
+
+
+        /* 油種名 */
+
+        .fuel-name {
+            font-size: 38px;
+            font-weight: bold;
+        }
+
+
+        /* 価格 */
+
+        .price {
+            text-align: right;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            font-size: 84px;
+            font-weight: 900;
+
+            line-height: 1;
+        }
+
+
+        /* 単位 */
+
+        .unit {
+            font-size: 22px;
+            font-weight: bold;
+
+            align-self: end;
+
+            margin-bottom: 18px;
+            padding-left: 10px;
+        }
+
+
+        /* =========================
+           フッター
+        ========================= */
+
+        .footer {
+            background: #ffffff;
+
+            text-align: center;
+
+            padding: 20px;
+
+            color: #777777;
+
+            border-top: 1px solid #eeeeee;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           スマホ
+        ========================= */
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .header-title {
+                font-size: 26px;
+            }
+
+            .prices {
+                padding: 15px;
+            }
+
+            .price-row {
+                grid-template-columns:
+                    130px
+                    1fr
+                    55px;
+
+                min-height: 90px;
+
+                padding: 10px 15px;
+            }
+
+            .fuel-name {
+                font-size: 24px;
+            }
+
+            .price {
+                font-size: 52px;
+            }
+
+            .unit {
+                font-size: 14px;
+
+                margin-bottom: 10px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="price-board">
+
+
+        <div class="header">
+
+            <div class="header-small">
+                PRICE INFORMATION
+            </div>
+
+            <div class="header-title">
+                本日の燃料価格
+            </div>
+
+        </div>
+
+
+        <div class="prices">
+
+
+            <!-- レギュラー -->
+
+            <div class="price-row regular">
+
+                <div class="fuel-name">
+                    レギュラー
+                </div>
+
+                <div
+                    class="price"
+                    id="regularPrice">
+                </div>
+
+                <div class="unit">
+                    円/L
+                </div>
+
+            </div>
+
+
+            <!-- ハイオク -->
+
+            <div class="price-row high-octane">
+
+                <div class="fuel-name">
+                    ハイオク
+                </div>
+
+                <div
+                    class="price"
+                    id="highOctanePrice">
+                </div>
+
+                <div class="unit">
+                    円/L
+                </div>
+
+            </div>
+
+
+            <!-- 軽油 -->
+
+            <div class="price-row diesel">
+
+                <div class="fuel-name">
+                    軽油
+                </div>
+
+                <div
+                    class="price"
+                    id="dieselPrice">
+                </div>
+
+                <div class="unit">
+                    円/L
+                </div>
+
+            </div>
+
+
+            <!-- 灯油 -->
+
+            <div class="price-row kerosene">
+
+                <div class="fuel-name">
+                    灯油
+                </div>
+
+                <div
+                    class="price"
+                    id="kerosenePrice">
+                </div>
+
+                <div class="unit">
+                    円/L
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer">
+            株式会社 尾賀亀
+        </div>
+
+
+    </div>
+
+
+    <script>
+
+        // ==========================================
+        // 価格設定
+        //
+        // ★ 今後、価格変更時はここだけ変更
+        // ==========================================
+
+        const GAS_PRICE = {
+
+            regular: 168,
+
+            highOctane: 179,
+
+            diesel: 148,
+
+            kerosene: 118
+
+        };
+
+
+        // ==========================================
+        // 価格表示
+        // ==========================================
+
+        document.getElementById(
+            "regularPrice"
+        ).textContent = GAS_PRICE.regular;
+
+
+        document.getElementById(
+            "highOctanePrice"
+        ).textContent = GAS_PRICE.highOctane;
+
+
+        document.getElementById(
+            "dieselPrice"
+        ).textContent = GAS_PRICE.diesel;
+
+
+        document.getElementById(
+            "kerosenePrice"
+        ).textContent = GAS_PRICE.kerosene;
+
+
+    </script>
+
+
+</body>
+
+</html>
